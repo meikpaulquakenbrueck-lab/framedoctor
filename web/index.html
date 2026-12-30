@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>FrameDoctor</title>
+    <link rel="icon" href="icon.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="brand">
+          <div class="logo">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.1"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 19V5m4 14v-7m5 7V3m5 16v-9m4 9V7" />
+            </svg>
+          </div>
+          FrameDoctor
+        </div>
+        <nav>
+          <span id="state">Lokal verbunden</span
+          ><button class="ghost" id="quit">Beenden</button>
+        </nav>
+      </header>
+      <section class="lead">
+        <div class="kicker">Analyse · Frametimes</div>
+        <h1>Ruckler im Detail</h1>
+        <p>
+          Lies einzelne Frames aus einer CSV-Datei aus und finde heraus, an
+          welchen Stellen dein Zeitbudget überschritten wird.
+        </p>
+      </section>
+      <section class="layout">
+        <div class="stack">
+          <div class="panel">
+            <div class="between">
+              <h2>Frametimes</h2>
+              <span class="tag" id="label">Keine Aufnahme</span>
+            </div>
+            <div class="drop" id="zone">
+              <div class="grow">
+                <h3 id="source" class="truncate">CSV hier ablegen</h3>
+                <p class="minor">
+                  PresentMon, CapFrameX und Tabellen mit Framezeiten in ms
+                </p>
+              </div>
+              <label class="pick primary"
+                >CSV öffnen<input id="file" type="file" accept=".csv,.txt,.tsv"
+              /></label>
+            </div>
+            <canvas
+              class="plot"
+              id="trace"
+              aria-label="Framezeiten in Millisekunden"
+            ></canvas>
+            <div class="between">
+              <small>Millisekunden pro Frame · Höchstwerte</small
+              ><span class="mono" id="budget"></span>
+            </div>
+          </div>
+          <div class="metrics">
+            <div class="metric">
+              <label>Ø Bildrate</label><strong id="fps">–</strong
+              ><small>FPS</small>
+            </div>
+            <div class="metric">
+              <label>1 % Low</label><strong id="low">–</strong
+              ><small>FPS</small>
+            </div>
+            <div class="metric">
+              <label>99. Perzentil</label><strong id="p99">–</strong
+              ><small>ms</small>
+            </div>
+            <div class="metric">
+              <label>Über Budget</label><strong id="late">–</strong
+              ><small>Anteil</small>
+            </div>
+          </div>
+          <section class="panel">
+            <div class="between">
+              <h2>Langsamste Frames</h2>
+              <button class="ghost" id="save" disabled>
+                Bericht speichern
+              </button>
+            </div>
+            <div class="scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Frame</th>
+                    <th>Sekunde</th>
+                    <th>Dauer</th>
+                    <th>Budget</th>
+                  </tr>
+                </thead>
+                <tbody id="list"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+        <aside class="stack">
+          <section class="panel">
+            <h2>Aufnahme</h2>
+            <label class="control"
+              >Prozess und Swapchain<select id="group" disabled>
+                <option>Keine Daten</option>
+              </select></label
+            >
+            <label class="control"
+              >Zielbildrate<select id="goal">
+                <option value="30">30 FPS</option>
+                <option value="60">60 FPS</option>
+                <option value="90">90 FPS</option>
+                <option value="120">120 FPS</option>
+                <option value="144" selected>144 FPS</option>
+                <option value="165">165 FPS</option>
+                <option value="180">180 FPS</option>
+                <option value="240">240 FPS</option>
+                <option value="360">360 FPS</option>
+                <option value="480">480 FPS</option>
+              </select></label
+            >
+            <div class="row">
+              <label class="control grow"
+                >Von (s)<input
+                  id="from"
+                  type="number"
+                  min="0"
+                  value="0"
+                  step="0.1" /></label
+              ><label class="control grow"
+                >Bis (s)<input
+                  id="to"
+                  type="number"
+                  min="0"
+                  step="0.1"
+                  placeholder="Ende"
+              /></label>
+            </div>
+            <button id="reset" class="ghost full">Gesamte Aufnahme</button>
+          </section>
+          <section class="panel">
+            <h2>Auswertung</h2>
+            <p id="verdict">
+              Wähle eine Aufnahme oder teste die Analyse mit einer
+              Beispielmessung.
+            </p>
+            <p id="details" class="note"></p>
+            <hr />
+            <button class="full" id="demo">Beispieldaten testen</button>
+          </section>
+        </aside>
+      </section>
+      <div id="feedback" role="status" aria-live="polite">Bereit</div>
+      <footer>
+        <span>FrameDoctor · 1.0.0</span
+        ><span>Windows x64 &nbsp; / &nbsp; Keine Telemetrie</span>
+      </footer>
+    </main>
+  </body>
+</html>

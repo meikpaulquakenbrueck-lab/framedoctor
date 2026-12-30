@@ -1,0 +1,17 @@
+*.exe
+*.test
+*.log
+.env*
+.DS_Store
+.vscode/
+.idea/
+node_modules/
+coverage/
+dist/
+Thumbs.db
+*.wav
+*.webm
+*.csv
+*.mp4
+*.pem
+*.key
